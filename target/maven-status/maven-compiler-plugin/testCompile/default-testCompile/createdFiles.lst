@@ -1,0 +1,3 @@
+com\cloudstorage\e2e\CloudStorageE2ETest.class
+com\cloudstorage\AppTest.class
+com\cloudstorage\unit\StorageServiceTest.class

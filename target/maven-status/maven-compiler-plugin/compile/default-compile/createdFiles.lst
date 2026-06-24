@@ -1,0 +1,9 @@
+com\cloudstorage\config\SecurityConfig.class
+com\cloudstorage\model\User.class
+com\cloudstorage\exception\QuotaExceededException.class
+com\cloudstorage\CloudStorageApplication.class
+com\cloudstorage\repository\UserRepository.class
+com\cloudstorage\service\StorageService.class
+com\cloudstorage\repository\FileRepository.class
+com\cloudstorage\model\File.class
+com\cloudstorage\controller\AuthController.class

@@ -1,0 +1,54 @@
+# Created at 2026-06-24T11:04:22.668
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream 'Downloading Webkit 17.4 (playwright build v2003)[2m from https://playwright.azureedge.net/builds/webkit/2003/webkit-win64.zip[22m'.
+
+# Created at 2026-06-24T11:04:23.589
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream 'Downloading Webkit 17.4 (playwright build v2003)[2m from https://playwright-akamai.azureedge.net/builds/webkit/2003/webkit-win64.zip[22m'.
+
+# Created at 2026-06-24T11:04:27.543
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|                                                                                |   0% of 48.5 MiB'.
+
+# Created at 2026-06-24T11:04:30.066
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■                                                                        |  10% of 48.5 MiB'.
+
+# Created at 2026-06-24T11:04:32.407
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■                                                                |  20% of 48.5 MiB'.
+
+# Created at 2026-06-24T11:04:33.332
+TestSet has not finished before stream error has appeared >> initializing exit by non-null configuration: EXIT
+java.io.EOFException
+	at org.apache.maven.surefire.api.stream.AbstractStreamDecoder.read(AbstractStreamDecoder.java:444)
+	at org.apache.maven.surefire.api.stream.AbstractStreamDecoder.read(AbstractStreamDecoder.java:419)
+	at org.apache.maven.surefire.api.stream.AbstractStreamDecoder.readMessageType(AbstractStreamDecoder.java:116)
+	at org.apache.maven.surefire.booter.stream.CommandDecoder.decode(CommandDecoder.java:77)
+	at org.apache.maven.surefire.booter.spi.CommandChannelDecoder.decode(CommandChannelDecoder.java:60)
+	at org.apache.maven.surefire.booter.CommandReader$CommandRunnable.run(CommandReader.java:290)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+
+
+# Created at 2026-06-24T11:04:33.335
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 48.5 MiB'.
+
+# Created at 2026-06-24T11:04:38.694
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 48.5 MiB'.
+
+# Created at 2026-06-24T11:04:41.864
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 48.5 MiB'.
+
+# Created at 2026-06-24T11:04:45.355
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 48.5 MiB'.
+
+# Created at 2026-06-24T11:04:47.631
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 48.5 MiB'.
+
+# Created at 2026-06-24T11:04:50.505
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 48.5 MiB'.
+
+# Created at 2026-06-24T11:04:52.705
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 48.5 MiB'.
+
+# Created at 2026-06-24T11:05:00.521
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream '|■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 48.5 MiB'.
+
+# Created at 2026-06-24T11:05:01.046
+Corrupted channel by directly writing to native stream in forked JVM 1. Stream 'Webkit 17.4 (playwright build v2003) downloaded to C:\Users\Dell\AppData\Local\ms-playwright\webkit-2003'.
+

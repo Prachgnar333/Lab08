@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Cloud Vault</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: #e0e7ff;
+            --background: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --error: #ef4444;
+            --success: #10b981;
+            --warning: #f59e0b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--background);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header Navigation */
+        header {
+            background-color: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 700;
+            font-size: 20px;
+        }
+
+        .header-logo-icon {
+            background: var(--primary-light);
+            color: var(--primary);
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-greeting {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .user-greeting strong {
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .btn-logout {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-logout:hover {
+            background: #f1f5f9;
+            color: var(--text-main);
+            border-color: #cbd5e1;
+        }
+
+        /* Main Container Layout */
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 24px;
+            flex-grow: 1;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        @media (min-width: 768px) {
+            .container {
+                grid-template-columns: 320px 1fr;
+            }
+        }
+
+        /* Sidebar Widgets */
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .widget {
+            background: var(--surface);
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        .widget-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--text-main);
+        }
+
+        /* Quota usage progress */
+        .quota-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .quota-bar-bg {
+            background-color: #f1f5f9;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        .quota-bar-fill {
+            height: 100%;
+            background-color: var(--primary);
+            border-radius: 5px;
+            transition: width 0.4s ease;
+        }
+
+        .quota-percent {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        /* Upload area style */
+        .upload-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .file-select-label {
+            border: 2px dashed var(--border);
+            border-radius: 14px;
+            padding: 24px 16px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            background: #fafafa;
+        }
+
+        .file-select-label:hover {
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, 0.02);
+        }
+
+        .upload-icon {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .upload-text-main {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .upload-text-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-selected-name {
+            font-size: 13px;
+            color: var(--primary);
+            font-weight: 600;
+            text-align: center;
+            display: none;
+            word-break: break-all;
+        }
+
+        .btn-upload {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.15);
+        }
+
+        .btn-upload:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        /* Flash Alerts */
+        .alert {
+            padding: 14px 20px;
+            border-radius: 16px;
+            font-size: 14px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+            line-height: 1.5;
+            margin-bottom: 24px;
+        }
+
+        .alert-error {
+            background-color: #fef2f2;
+            color: var(--error);
+            border: 1px solid #fee2e2;
+        }
+
+        .alert-success {
+            background-color: #ecfdf5;
+            color: var(--success);
+            border: 1px solid #d1fae5;
+        }
+
+        /* Files Main Section */
+        .main-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .file-count {
+            font-size: 13px;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .files-card {
+            background: var(--surface);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+        }
+
+        /* Files Table styling */
+        .files-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        .files-table th {
+            background-color: #f8fafc;
+            padding: 14px 20px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .files-table td {
+            padding: 16px 20px;
+            font-size: 14px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: middle;
+        }
+
+        .files-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .files-table tr:hover {
+            background-color: #fafbfd;
+        }
+
+        .file-name-cell {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .file-icon {
+            font-size: 20px;
+            background: #f1f5f9;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .file-size {
+            color: var(--text-muted);
+        }
+
+        .file-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .btn-action {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-download {
+            background-color: #f1f5f9;
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-download:hover {
+            background-color: #e2e8f0;
+        }
+
+        .btn-delete {
+            background-color: #fef2f2;
+            color: var(--error);
+            border: 1px solid #fee2e2;
+        }
+
+        .btn-delete:hover {
+            background-color: #fee2e2;
+        }
+
+        /* Empty state placeholder */
+        .empty-state {
+            padding: 64px 32px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .empty-state-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 8px;
+        }
+
+        .empty-state-text {
+            font-size: 14px;
+            color: var(--text-muted);
+            max-width: 320px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <a href="/dashboard" class="header-logo">
+            <div class="header-logo-icon">☁️</div>
+            <span>Cloud Vault</span>
+        </a>
+        <div class="user-menu">
+            <span class="user-greeting">Welcome, <strong id="username-display" th:text="${username}">User</strong></span>
+            <form th:action="@{/logout}" method="post" style="display: inline;">
+                <button type="submit" class="btn-logout" id="logout-button">Sign Out</button>
+            </form>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <div class="container">
+        
+        <!-- Sidebar -->
+        <div class="sidebar">
+            
+            <!-- Quota Widget -->
+            <div class="widget">
+                <div class="widget-title">Storage Quota</div>
+                <div class="quota-percent" th:text="${percentUsed >= 100.0 ? '100%' : #numbers.formatInteger(percentUsed, 1) + '%'}">0%</div>
+                <div class="quota-bar-bg">
+                    <div class="quota-bar-fill" th:style="'width: ' + ${percentUsed} + '%;' + (${percentUsed >= 90} ? 'background-color: var(--error);' : (${percentUsed >= 70} ? 'background-color: var(--warning);' : ''))"></div>
+                </div>
+                <div class="quota-info">
+                    <span>Used: <span id="used-mb-display" th:text="${usedMb} + ' MB'">0.00 MB</span></span>
+                    <span>Limit: <span th:text="${quotaMb} + ' MB'">5.00 MB</span></span>
+                </div>
+            </div>
+
+            <!-- Upload Widget -->
+            <div class="widget">
+                <div class="widget-title">Upload File</div>
+                <form th:action="@{/upload}" method="post" enctype="multipart/form-data" class="upload-form">
+                    <label for="fileUpload" class="file-select-label">
+                        <div class="upload-icon">📤</div>
+                        <div class="upload-text-main">Click to browse file</div>
+                        <div class="upload-text-sub">Max size: 5MB</div>
+                        <div class="file-selected-name" id="file-selected-name">No file selected</div>
+                    </label>
+                    <input type="file" name="file" id="fileUpload" class="file-input" onchange="fileSelectionChanged(this)" required>
+                    <button type="submit" class="btn-upload" id="upload-button">Upload File</button>
+                </form>
+            </div>
+
+        </div>
+
+        <!-- Files Section -->
+        <div class="main-content">
+            
+            <!-- Dynamic alerts -->
+            <div th:if="${success}" class="alert alert-success" id="success-alert" th:text="${success}">
+                Operation successful.
+            </div>
+            <div th:if="${error}" class="alert alert-error" id="error-alert" th:text="${error}">
+                An error occurred.
+            </div>
+
+            <div class="section-header">
+                <h2 class="section-title">My Files</h2>
+                <span class="file-count" th:text="${files.size()} + ' files'">0 files</span>
+            </div>
+
+            <div class="files-card">
+                
+                <!-- Table of files -->
+                <table class="files-table" th:if="${not #lists.isEmpty(files)}">
+                    <thead>
+                        <tr>
+                            <th>File Name</th>
+                            <th>Type</th>
+                            <th>Size</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="file : ${files}">
+                            <td>
+                                <div class="file-name-cell">
+                                    <div class="file-icon">📄</div>
+                                    <span class="file-name-text" th:text="${file.filename}">document.txt</span>
+                                </div>
+                            </td>
+                            <td>
+                                <span th:text="${file.contentType != null && file.contentType != '' ? file.contentType : 'unknown'}">text/plain</span>
+                            </td>
+                            <td>
+                                <span class="file-size" th:text="${file.fileSize >= 1048576 ? #numbers.formatDecimal((double)file.fileSize / 1048576, 1, 2) + ' MB' : #numbers.formatDecimal((double)file.fileSize / 1024, 1, 2) + ' KB'}">1.2 KB</span>
+                            </td>
+                            <td>
+                                <div class="file-actions">
+                                    <a th:href="@{/download/{id}(id=${file.id})}" class="btn-action btn-download">Download</a>
+                                    <form th:action="@{/delete/{id}(id=${file.id})}" method="post" style="display:inline;">
+                                        <button type="submit" class="btn-action btn-delete">Delete</button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Empty state -->
+                <div class="empty-state" th:if="${#lists.isEmpty(files)}" id="empty-state">
+                    <div class="empty-state-icon">📭</div>
+                    <h3 class="empty-state-title">No files uploaded</h3>
+                    <p class="empty-state-text">Drag and drop or select a file using the upload panel to start saving your files securely.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        function fileSelectionChanged(input) {
+            const labelMain = document.querySelector('.upload-text-main');
+            const labelSub = document.querySelector('.upload-text-sub');
+            const nameEl = document.getElementById('file-selected-name');
+            if (input.files && input.files.length > 0) {
+                const name = input.files[0].name;
+                labelMain.style.display = 'none';
+                labelSub.style.display = 'none';
+                nameEl.textContent = name;
+                nameEl.style.display = 'block';
+            } else {
+                labelMain.style.display = 'block';
+                labelSub.style.display = 'block';
+                nameEl.style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>
